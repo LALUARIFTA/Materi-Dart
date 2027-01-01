@@ -102,10 +102,12 @@ function values() {
     return field.value;
   });
 }
+function dartLiteral(value) {
+  return typeof value === 'string' ? JSON.stringify(value).replaceAll('$', '\\$') : String(value);
+}
 function preview() {
-  $('#copy').disabled = false;
-  const args = values().map(value => typeof value === 'string'
-    ? JSON.stringify(value).replaceAll('$', '\\$') : String(value)).join(', ');
+  $('#copy').disabled = $('#edit').disabled = false;
+  const args = values().map(dartLiteral).join(', ');
   const start = lesson.source.startsWith('Future') ? 'Future<void> main() async {\n  await ' : 'void main() {\n  ';
   const imports = lesson.entry === 'bacaProduk' ? "import 'dart:convert';\n\n" : '';
   code = `${imports}${start}${lesson.entry}(${args});\n}\n\n${lesson.source}`;
@@ -120,7 +122,7 @@ function edited() {
   $('#run').disabled = false;
   const invalid = $('#fields :invalid');
   if (invalid) {
-    $('#copy').disabled = true;
+    $('#copy').disabled = $('#edit').disabled = true;
     result('', `Masukkan ${invalid.step === 'any' ? 'angka' : 'bilangan bulat'} dari ${invalid.min} sampai ${invalid.max}.`);
     return;
   }
@@ -161,6 +163,77 @@ $('#copy').onclick = async () => {
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => $('#copy span').textContent = 'Salin', 2000);
 };
+// DartPad tidak menyediakan stdin. Pertahankan logika program dan ganti hanya I/O.
+function terminalSource() {
+  if (!lesson.terminal.includes("'dart:io'")) return lesson.terminal;
+  const inputs = lesson.fields.map(([, initial], i) => {
+    const field = $(`#value${i}`);
+    return dartLiteral(field.validity.valid ? field.value : String(initial));
+  });
+  return lesson.terminal
+    .replace("import 'dart:io';", `// Satu nilai untuk setiap baris input terminal.
+final masukan = <String>[${inputs.join(', ')}].iterator;
+String? bacaBaris() => masukan.moveNext() ? masukan.current : null;`)
+    .replaceAll('stdin.readLineSync()', 'bacaBaris()')
+    .replaceAll('stdout.write(', 'print(');
+}
+
+const padOrigin = 'https://dartpad.dev';
+const playground = $('#playground');
+let frame, initialCode, loadTimer;
+function disposeEditor() {
+  clearTimeout(loadTimer);
+  frame?.remove();
+  frame = null;
+}
+function sendSource() {
+  frame.contentWindow.postMessage({type: 'sourceCode', sourceCode: initialCode}, padOrigin);
+}
+window.addEventListener('message', event => {
+  if (!frame || event.source !== frame.contentWindow || event.origin !== padOrigin ||
+      event.data?.type !== 'ready') return;
+  clearTimeout(loadTimer);
+  sendSource();
+  $('#pad-loading').hidden = true;
+  $('#restore').disabled = false;
+  frame.inert = false;
+});
+function loadEditor() {
+  disposeEditor();
+  $('#pad-loading').hidden = false;
+  $('#pad-status').textContent = 'Memuat DartPad… Editor membutuhkan koneksi internet.';
+  $('#restore').disabled = true;
+  $('#retry').hidden = true;
+  frame = document.createElement('iframe');
+  frame.title = 'Editor dan konsol DartPad';
+  frame.inert = true;
+  const url = new URL(padOrigin);
+  url.search = new URLSearchParams({
+    sample: 'dart', embed: 'true', sdk: 'dart', mode: 'console',
+    panels: '+console,-preview', theme: dark ? 'dark' : 'light',
+  });
+  frame.src = url;
+  $('#workspace').append(frame);
+  loadTimer = setTimeout(() => {
+    $('#pad-status').textContent = 'DartPad belum siap. Periksa koneksi internet atau kembali ke demo interaktif.';
+    $('#retry').hidden = false;
+  }, 30000);
+}
+function openEditor(source, file) {
+  $('#editor-title').textContent = `Editor Dart · ${file}`;
+  playground.showModal();
+  if (frame && initialCode === source) return;
+  initialCode = source;
+  loadEditor();
+}
+$('#edit').onclick = () => openEditor(code, $('#filename').textContent);
+$('#edit-terminal').onclick = () => openEditor(terminalSource(), lesson.file);
+$('#retry').onclick = loadEditor;
+$('#dismiss').onclick = () => playground.close();
+$('#restore').onclick = () => {
+  if (confirm('Ganti seluruh perubahan di editor dengan kode awal?')) sendSource();
+};
+
 function panel(name) {
   for (const button of document.querySelectorAll('[data-panel]')) {
     const active = button.dataset.panel === name;
@@ -208,7 +281,12 @@ $('#next').onclick = () => {
 };
 function render() {
   const [, section, n] = location.hash.match(/^#(?:(contoh|kuis)-)?(\d+)$/) || [];
-  number = lessons[Number(n) - 1] ? Number(n) : 1;
+  const nextNumber = lessons[Number(n) - 1] ? Number(n) : 1;
+  if (nextNumber !== number) {
+    if (playground.open) playground.close();
+    disposeEditor();
+  }
+  number = nextNumber;
   lesson = lessons[number - 1];
   document.title = `${lesson.title} · DartLab`;
   $('#number').textContent = `Materi ${pad(number)}`;
@@ -222,6 +300,7 @@ function render() {
   });
   $('#reading').innerHTML = lesson.reading;
   $('#localfile').textContent = lesson.file;
+  $('#input-note').hidden = !lesson.terminal.includes("'dart:io'");
   $('#command').textContent = `dart run ${lesson.file}`;
   highlight($('#fullcode'), lesson.terminal);
   $('#prev').disabled = number === 1;

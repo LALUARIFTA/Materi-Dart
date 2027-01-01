@@ -8,9 +8,12 @@ Materi ALPRO UKM PC, dikembangkan dari latihan kelas A 2022 dan UTS kelas A–B.
 
 1. Pilih materi dari daftar. Di ponsel, buka menu di kiri atas.
 2. Ubah nilai pada **Demo interaktif**, perhatikan argumen di kode, lalu tekan **Jalankan**. Tombol panah melingkar mengembalikan nilai awal.
-3. Buka **Materi** untuk penjelasan, **Kode terminal** untuk program lengkap, atau **Kuis** untuk menguji pemahaman. Jawaban benar menambah progres di browser ini jika penyimpanan lokal diizinkan.
+3. Pilih **Edit kode** untuk membuka [DartPad](https://dartpad.dev/) di halaman yang sama. Ubah program, misalnya ganti `jumlah++` dengan `jumlah += 2`, lalu tekan **Run**. Periksa keluaran di konsol atau pesan kesalahan di **Problems**. **Kode awal** mengembalikan contoh yang dibuka.
+4. Buka **Materi** untuk penjelasan, **Kode terminal** untuk program lengkap, atau **Kuis** untuk menguji pemahaman. Jawaban benar menambah progres di browser ini jika penyimpanan lokal diizinkan.
 
-Demo menjalankan fungsi Dart yang sudah dikompilasi ke JavaScript. Kolom isian menggantikan input terminal. Untuk mengubah logika program, salin kode demo ke [DartPad](https://dartpad.dev/) atau gunakan Dart SDK.
+Demo cepat dan kuis bisa digunakan tanpa internet. Editor memerlukan koneksi untuk memuat DartPad. Perubahan di editor tidak mengubah contoh asli; salin pekerjaan sebelum berpindah materi, mengganti contoh atau nilai demo, atau memuat ulang halaman.
+
+Di tab **Kode terminal**, pilih **Edit dan jalankan di browser**. Karena browser tidak menyediakan `dart:io`, contoh yang membaca terminal menggunakan daftar `masukan` di awal kode editor. Ubah isinya untuk menguji masukan lain. Kode yang ditampilkan di tab tetap versi asli untuk Dart SDK.
 
 ## Praktik lewat terminal
 
@@ -62,4 +65,4 @@ dart run test/demo_test.dart
 npm run build
 ```
 
-Hasilnya `docs/index.html`. Untuk GitHub Pages, pilih direktori `/docs` pada cabang yang memuat hasil build.
+Hasilnya `docs/index.html`. Sertakan berkas tersebut saat memperbarui `main`. GitHub Pages menerbitkan website dari direktori `/docs` di cabang itu.

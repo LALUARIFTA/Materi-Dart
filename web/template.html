@@ -13,6 +13,7 @@
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 11-11a2.8 2.8 0 0 1 4 4L8 19l-5 1Zm9-9 4 4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
   <symbol id="i-run" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
@@ -54,7 +55,10 @@
     </svg>
   </section>
   <section class="lab" aria-label="Demo Dart">
-    <div class="editor"><div class="file"><svg><use href="#i-logo"/></svg><span id="filename"></span><button id="copy"><svg><use href="#i-copy"/></svg><span>Salin</span></button></div>
+    <div class="editor"><div class="file"><svg><use href="#i-logo"/></svg><span id="filename"></span>
+      <button id="copy" aria-label="Salin kode"><svg><use href="#i-copy"/></svg><span>Salin</span></button>
+      <button id="edit" aria-haspopup="dialog"><svg><use href="#i-edit"/></svg>Edit kode</button>
+    </div>
       <pre id="code" tabindex="0" aria-label="Kode demo Dart"></pre>
     </div>
     <form id="demo">
@@ -70,10 +74,26 @@
     <button data-panel="quiz"><svg><use href="#i-quiz"/></svg>Kuis</button>
   </div>
   <article id="reading"></article>
-  <article id="terminal" hidden><p>Versi lengkap untuk Dart SDK. Simpan sebagai <code id="localfile"></code> lalu jalankan <code id="command"></code>.</p><pre id="fullcode" tabindex="0"></pre></article>
+  <article id="terminal" hidden>
+    <p>Versi lengkap untuk Dart SDK. Simpan sebagai <code id="localfile"></code> lalu jalankan <code id="command"></code>.</p>
+    <button id="edit-terminal" aria-haspopup="dialog"><svg><use href="#i-edit"/></svg>Edit dan jalankan di browser</button>
+    <p id="input-note">Di editor web, ubah daftar <code>masukan</code> untuk mengganti jawaban terminal.</p>
+    <pre id="fullcode" tabindex="0"></pre>
+  </article>
   <article id="quiz" hidden><h2 id="question"></h2><div id="options"></div><p id="feedback" role="status"></p></article>
   <footer><button id="prev"><svg><use href="#i-next"/></svg>Sebelumnya</button><button id="next" class="primary"></button></footer>
 </main>
+<dialog id="playground" aria-labelledby="editor-title" aria-describedby="editor-help">
+  <div class="editor-bar">
+    <svg><use href="#i-logo"/></svg><h2 id="editor-title"></h2>
+    <button id="restore" title="Kembalikan kode contoh" aria-label="Kembalikan kode contoh"><svg><use href="#i-reset"/></svg><span>Kode awal</span></button>
+    <button class="icon" id="dismiss" aria-label="Tutup editor" autofocus><svg><use href="#i-close"/></svg></button>
+  </div>
+  <p id="editor-help">Ubah kode lalu tekan <b>Run</b>. Salin perubahan sebelum mengganti materi, contoh, atau nilai demo.</p>
+  <div id="workspace">
+    <div id="pad-loading"><p role="status" id="pad-status"></p><button class="primary" id="retry" hidden>Coba lagi</button></div>
+  </div>
+</dialog>
 <script id="lessons" type="application/json">@@data@@</script>
 <script>@@dart@@</script>
 <script>@@app@@</script>
