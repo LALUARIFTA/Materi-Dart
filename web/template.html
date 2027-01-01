@@ -50,6 +50,19 @@
       <path d="M46 20v16m-8-8h16m141 4v12m-6-6h12M22 73v10m-5-5h10" stroke="#5395ff" stroke-width="3" stroke-linecap="round"/>
     </svg>
   </section>
+  <div class="tabs" aria-label="Bagian pelajaran">
+    <button data-panel="reading"><svg><use href="#i-book"/></svg>Materi</button>
+    <button data-panel="terminal"><svg><use href="#i-code"/></svg>Kode terminal</button>
+    <button data-panel="quiz"><svg><use href="#i-quiz"/></svg>Kuis</button>
+  </div>
+  <article id="reading"></article>
+  <article id="terminal" hidden>
+    <p>Versi lengkap untuk Dart SDK. Simpan sebagai <code id="localfile"></code> lalu jalankan <code id="command"></code>.</p>
+    <button id="edit-terminal"><svg><use href="#i-edit"/></svg>Muat versi terminal ke editor</button>
+    <p id="input-note">Di editor web, ubah daftar <code>masukan</code> untuk mengganti jawaban terminal.</p>
+    <pre id="fullcode" tabindex="0"></pre>
+  </article>
+  <article id="quiz" hidden><h2 id="question"></h2><div id="options"></div><p id="feedback" role="status"></p></article>
   <section class="lab" aria-label="Editor Dart">
     <div id="playground">
       <div class="editor-bar">
@@ -64,19 +77,6 @@
       </div>
     </div>
   </section>
-  <div class="tabs" aria-label="Bagian pelajaran">
-    <button data-panel="reading"><svg><use href="#i-book"/></svg>Materi</button>
-    <button data-panel="terminal"><svg><use href="#i-code"/></svg>Kode terminal</button>
-    <button data-panel="quiz"><svg><use href="#i-quiz"/></svg>Kuis</button>
-  </div>
-  <article id="reading"></article>
-  <article id="terminal" hidden>
-    <p>Versi lengkap untuk Dart SDK. Simpan sebagai <code id="localfile"></code> lalu jalankan <code id="command"></code>.</p>
-    <button id="edit-terminal"><svg><use href="#i-edit"/></svg>Muat versi terminal ke editor</button>
-    <p id="input-note">Di editor web, ubah daftar <code>masukan</code> untuk mengganti jawaban terminal.</p>
-    <pre id="fullcode" tabindex="0"></pre>
-  </article>
-  <article id="quiz" hidden><h2 id="question"></h2><div id="options"></div><p id="feedback" role="status"></p></article>
   <footer><button id="prev"><svg><use href="#i-next"/></svg>Sebelumnya</button><button id="next" class="primary"></button></footer>
 </main>
 <script id="lessons" type="application/json">@@data@@</script>
