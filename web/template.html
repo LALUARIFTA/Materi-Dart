@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DartLab · UKM PC</title>
+  <style>@@styles@@</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 36 36"><path fill="#54d7ff" stroke="none" d="M2 12 13 1h13l8 8v17H18Z"/><path fill="#2563ed" stroke="none" d="M2 12h15l17 17v5H18L2 18Z"/><path fill="#1340ad" stroke="none" d="M2 12 24 34h-6L2 18Z"/><path fill="#01a7f7" stroke="none" d="M17 12h17v17Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+  <symbol id="i-output" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+  <symbol id="i-controls" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <button class="mobile icon" id="menu" aria-label="Buka daftar materi" aria-controls="sidebar" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+  <a class="brand" href="#1"><svg><use href="#i-logo"/></svg>DartLab</a>
+  <span class="course">Algoritma dan Pemrograman</span>
+  <div class="right"><span class="org">UKM PC</span><button class="icon" id="theme" aria-label="Ganti tema"></button></div>
+</header>
+<button id="shade" aria-label="Tutup menu" tabindex="-1"></button>
+<aside id="sidebar">
+  <div class="progress"><div><b>Progres belajar</b><span id="count"></span><button class="mobile icon" id="close" aria-label="Tutup daftar materi"><svg><use href="#i-close"/></svg></button></div><progress id="progress" aria-label="Kuis yang diselesaikan"></progress></div>
+  <nav id="topics" aria-label="Daftar materi"></nav>
+</aside>
+<main>
+  <section class="intro">
+    <div><div class="crumb"><svg><use href="#i-book"/></svg><span id="group"></span><svg><use href="#i-chevron"/></svg><span id="number"></span></div>
+    <h1 tabindex="-1"></h1><p id="intro"></p></div>
+    <svg class="blocks" viewBox="0 0 245 145" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#8eabde" opacity=".45"/></pattern>
+        <g id="block" stroke="none"><path d="m0 0 39-21 39 21-39 22Z" fill="var(--top)"/><path d="m0 0 39 22v44L0 44Z" fill="var(--front)"/><path d="M78 0 39 22v44l39-22Z" fill="var(--side)"/><path d="m0 0 39 22L78 0M39 22v44" stroke="#fff" opacity=".5"/></g>
+      </defs>
+      <rect x="4" y="8" width="230" height="126" fill="url(#dots)"/>
+      <path fill="#6894dc" opacity=".16" d="m24 96 88-45 106 51-79 43Z"/>
+      <g transform="translate(42 65)" style="--top:#a2f7e4;--front:#25bea7;--side:#139b9d"><use href="#block"/><text transform="matrix(1 .55 0 1 5 33)">42</text></g>
+      <g transform="translate(128 74) scale(.91)" style="--top:#c8bcff;--front:#9877fb;--side:#7552e8"><use href="#block"/><path d="m9 27 9 14 13-14" stroke="white" stroke-width="5" fill="none"/></g>
+      <g transform="translate(87 25)" style="--top:#89ceff;--front:#397bff;--side:#214eda"><use href="#block"/><text transform="matrix(1 .55 0 1 4 32)">Aa</text></g>
+      <path d="M46 20v16m-8-8h16m141 4v12m-6-6h12M22 73v10m-5-5h10" stroke="#5395ff" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <section class="lab" aria-label="Demo Dart">
+    <div class="editor"><div class="file"><svg><use href="#i-logo"/></svg><span id="filename"></span><button id="copy"><svg><use href="#i-copy"/></svg><span>Salin</span></button></div>
+      <pre id="code" tabindex="0" aria-label="Kode demo Dart"></pre>
+    </div>
+    <form id="demo">
+      <h2><svg><use href="#i-controls"/></svg>Demo interaktif</h2>
+      <div id="fields"></div>
+      <div class="actions"><button class="primary" id="run"><svg><use href="#i-run"/></svg>Jalankan</button><button type="reset" class="icon" aria-label="Atur ulang nilai" title="Atur ulang nilai"><svg><use href="#i-reset"/></svg></button></div>
+      <div class="result"><div><svg><use href="#i-output"/></svg>Output<span id="status"></span></div><pre role="status" id="output"></pre></div>
+    </form>
+  </section>
+  <div class="tabs" aria-label="Bagian pelajaran">
+    <button data-panel="reading"><svg><use href="#i-book"/></svg>Materi</button>
+    <button data-panel="terminal"><svg><use href="#i-code"/></svg>Kode terminal</button>
+    <button data-panel="quiz"><svg><use href="#i-quiz"/></svg>Kuis</button>
+  </div>
+  <article id="reading"></article>
+  <article id="terminal" hidden><p>Versi lengkap untuk Dart SDK. Simpan sebagai <code id="localfile"></code> lalu jalankan <code id="command"></code>.</p><pre id="fullcode" tabindex="0"></pre></article>
+  <article id="quiz" hidden><h2 id="question"></h2><div id="options"></div><p id="feedback" role="status"></p></article>
+  <footer><button id="prev"><svg><use href="#i-next"/></svg>Sebelumnya</button><button id="next" class="primary"></button></footer>
+</main>
+<script id="lessons" type="application/json">@@data@@</script>
+<script>@@dart@@</script>
+<script>@@app@@</script>
+</body>
+</html>

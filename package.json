@@ -1,0 +1,13 @@
+{
+  "name": "materi-dart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "6.0.2",
+    "@fontsource-variable/plus-jakarta-sans": "6.0.2",
+    "marked": "18.4.5"
+  }
+}

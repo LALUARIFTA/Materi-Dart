@@ -1,31 +1,65 @@
 # Materi Dart — Algoritma dan Pemrograman
 
-Kumpulan latihan terminal dan materi UTS UKM PC, kelas A 2022. Setiap berkas berisi program Dart tersendiri dengan fungsi `main()`, bukan satu aplikasi Flutter.
+Materi ALPRO UKM PC, dikembangkan dari latihan kelas A 2022 dan UTS kelas A–B. Mulai dari menghitung harga satu barang sampai membuat struk belanja, lalu lanjutkan ke katalog, JSON, dan stok asinkron. Setiap contoh adalah program Dart mandiri dengan `main()` sendiri.
 
-## Coba satu program
+## Belajar di browser
 
-Pasang [Dart SDK](https://dart.dev/get-dart). Nama berkas latihan belum memiliki ekstensi `.dart`. Salin satu latihan ke berkas `.dart` baru agar materi asli tetap utuh. Contoh dari direktori repo, menggunakan Bash atau PowerShell:
+[Buka DartLab](https://laluarifta.github.io/Materi-Dart/) untuk langsung mencoba demo dan kuis. Untuk belajar tanpa internet, unduh [berkas HTML](docs/index.html) melalui **Download raw file** di GitHub, lalu buka `index.html` di browser.
+
+1. Pilih materi dari daftar. Di ponsel, buka menu di kiri atas.
+2. Ubah nilai pada **Demo interaktif**, perhatikan argumen di kode, lalu tekan **Jalankan**. Tombol panah melingkar mengembalikan nilai awal.
+3. Buka **Materi** untuk penjelasan, **Kode terminal** untuk program lengkap, atau **Kuis** untuk menguji pemahaman. Jawaban benar menambah progres di browser ini jika penyimpanan lokal diizinkan.
+
+Demo menjalankan fungsi Dart yang sudah dikompilasi ke JavaScript. Kolom isian menggantikan input terminal. Untuk mengubah logika program, salin kode demo ke [DartPad](https://dartpad.dev/) atau gunakan Dart SDK.
+
+## Praktik lewat terminal
+
+Pasang [Dart SDK versi 3.x](https://dart.dev/get-dart). Buka terminal di direktori utama repositori, lalu jalankan:
 
 ```sh
 dart --version
-cp "PERCABANGAN IF ELSE" grade.dart
-dart run grade.dart
+dart run contoh/01_variabel.dart
 ```
 
-Masukkan `85` saat diminta. Hasilnya `Grade: A`. Coba `90` untuk melihat batas nilai `A+`.
+```text
+Sampo: 3 buah
+Subtotal: Rp15000
+Rata-rata per buah: Rp5000.0
+Dapat bonus: true
+```
 
-Beberapa latihan lain diawali judul seperti `# list dart`. Pada **salinan** yang akan dijalankan, ubah baris judul berawalan `#` menjadi komentar `//` agar dapat dibaca sebagai kode Dart. Gunakan terminal untuk contoh yang memakai `dart:io`.
+Coba ubah `jumlah` dari `2` ke `1` dan jalankan lagi. Apakah bonus masih diperoleh? Ingat, program menambah satu barang sebelum menghitung subtotal.
 
-## Urutan belajar
+Tidak perlu Flutter atau paket tambahan. Tanpa instalasi, salin **satu** contoh ke [DartPad](https://dartpad.dev/) dan tekan **Run**. Contoh 02, 03, 05, 06, 12, dan 13 memerlukan terminal lokal karena menggunakan `dart:io`.
 
-| Materi | Yang dicoba |
-| --- | --- |
-| [Aritmatika](ARITMATIKA) | Masukkan dua angka untuk melihat hasil operasi dan sisa bagi. Gunakan pembagi selain nol. |
-| [Operator logika](OPERATOR%20LOGIKA) | Bandingkan hasil AND, OR, dan negasi. |
-| [Percabangan](PERCABANGAN%20IF%20ELSE) | Ubah nilai angka menjadi grade dengan `if` dan `else if`. |
-| [List](LIST) | Tambahkan nama dan periksa panjang daftar. |
-| [Late](LATE) | Amati kapan fungsi pengisi nilai dipanggil. |
-| [Pertemuan kedua](ALPRO%20MATERI%20PERTEMUAN%202%20OFFLINE) | Tambahkan dua barang lewat terminal, lalu tampilkan isi daftar dengan perulangan. |
-| [UTS kelas A–B](UTS%20ALPRO%20A-B%20UKM%20PC) | Masukkan uang tunai, jumlah barang, dan harga untuk mencetak contoh struk. |
+## Jalur belajar
 
-Contoh UTS menggunakan angka latihan, bukan perhitungan kasir lengkap. Dalam kode saat ini jumlah barang dicetak, tetapi kembalian dihitung dari uang tunai dikurangi satu harga masukan.
+Baca modul dari kiri ke kanan: buka penjelasan, prediksi keluaran, jalankan contoh, lalu ubah satu hal sesuai latihan. Setiap modul menyertakan hasil pembanding.
+
+| Modul | Contoh yang dapat dijalankan | Target |
+| --- | --- | --- |
+| [1. Dari masukan ke keputusan](materi/01_dasar.md) | [01 Variabel](contoh/01_variabel.dart) · [02 Input dan null safety](contoh/02_input.dart) · [03 Aritmatika](contoh/03_aritmatika.dart) · [04 Logika](contoh/04_logika.dart) · [05 Grade](contoh/05_grade.dart) · [06 Switch](contoh/06_switch.dart) | Memilih tipe data, menolak input keliru, dan menentukan cabang. |
+| [2. Mengolah banyak data](materi/02_pengolahan_data.md) | [07 Perulangan](contoh/07_perulangan.dart) · [08 List](contoh/08_list.dart) · [09 Set dan Map](contoh/09_set_map.dart) · [10 Fungsi](contoh/10_fungsi.dart) · [11 Late](contoh/11_late.dart) | Menghitung frekuensi, menjumlahkan subtotal, dan menelusuri urutan eksekusi. |
+| [3. Praktikum UKM PC](materi/03_praktikum.md) | [12 Pertemuan kedua](contoh/12_daftar_barang.dart) · [13 UTS kasir](contoh/13_uts_kasir.dart) | Membuat daftar barang dan menguji struk, termasuk saat uang kurang. |
+| [4. Dart lanjutan](materi/04_lanjutan.md) | [14 Kelas](contoh/14_kelas.dart) · [15 Record](contoh/15_record.dart) · [16 JSON dan exception](contoh/16_json.dart) · [17 Asinkron](contoh/17_asinkron.dart) | Memodelkan produk, memeriksa data, dan menunggu hasil pengecekan stok. |
+
+## Cara memeriksa latihan
+
+Untuk mencoba program interaktif, jalankan `dart run contoh/05_grade.dart`. Ketik `85` lalu Enter untuk mendapat `Grade: A`. Jalankan lagi dengan `90` untuk melihat batas `A+`.
+
+Setelah mengubah kode, gunakan `dart analyze contoh` untuk menemukan masalah tipe atau sintaks. Analisis tidak memeriksa kebenaran rumus; cocokkan hasil dengan [kasus uji kasir](materi/03_praktikum.md#kasus-uji-sebelum-mengumpulkan). Jika perintah `dart` tidak dikenali, tambahkan direktori `bin` SDK ke `PATH` dan buka terminal baru.
+
+Rujukan resmi: [Bahasa Dart](https://dart.dev/language) · [Pustaka inti](https://dart.dev/libraries) · [Perintah Dart](https://dart.dev/tools/dart-tool).
+
+## Memperbarui website
+
+Gunakan Node.js 22.12+ dan Dart SDK 3.7+. Edit modul di `materi/`, contoh di `contoh/`, atau demo dan kuis di `web/`. Pertahankan nomor topik yang sama. Jalankan dari direktori utama:
+
+```sh
+npm ci
+dart analyze contoh web test
+dart run test/demo_test.dart
+npm run build
+```
+
+Hasilnya `docs/index.html`. Untuk GitHub Pages, pilih direktori `/docs` pada cabang yang memuat hasil build.

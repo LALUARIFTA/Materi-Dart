@@ -1,0 +1,160 @@
+* {box-sizing:border-box}
+:root {
+  --paper:#fff; --wash:#f7f9fd; --ink:#152541; --secondary:#566783; --line:#dfe6f0;
+  --blue:#285ae6; --pale:#eaf1ff; --green:#087f65; --red:#bf3752;
+  --rail:270px; --bar:70px; --navy:#132139; --mono:Mono,Consolas,monospace;
+  color-scheme:light;
+}
+.dark {
+  --paper:#162339; --wash:#0d172a; --ink:#eef4ff; --secondary:#b1c0d8; --line:#30435e;
+  --blue:#8eb7ff; --pale:#213963; --green:#55ddbe; --red:#fc90a2; --navy:#0b1528;
+  color-scheme:dark;
+}
+body {margin:0; background:var(--wash); color:var(--ink); font:500 15px/1.65 Jakarta,sans-serif}
+button,input,select {font:inherit; color:inherit}
+button,summary,select {cursor:pointer}
+button,a {touch-action:manipulation}
+button {display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0; background:none; border:none; font-size:14px; font-weight:700}
+button:hover:not(:disabled),a:hover {color:var(--blue)}
+button:disabled {opacity:.5; cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus,select:focus,pre:focus-visible {outline:3px solid #629aff; outline-offset:2px}
+a {color:var(--blue); text-underline-offset:3px}
+svg {width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.symbols {position:absolute; width:0; height:0}
+.icon {width:39px; height:39px; border:1px solid var(--line); border-radius:10px; color:var(--secondary)}
+.icon:hover {background:var(--wash)}
+.mobile,#shade {display:none}
+header {position:fixed; inset:0 0 auto; z-index:3; height:var(--bar); border-bottom:1px solid var(--line); background:var(--paper); display:flex; align-items:center; padding:0 3.3vw 0 28px}
+.brand,.right,.progress>div,.crumb,.file,.actions,.result>div,h2,footer {display:flex; align-items:center}
+.brand {color:var(--ink); text-decoration:none; gap:10px; font-size:24px; letter-spacing:-1px; font-weight:800}
+.brand svg {width:34px; height:34px}
+.course {border-left:1px solid var(--line); padding-left:20px; margin-left:21px; color:var(--secondary); font-size:14px; font-weight:600}
+.right {margin-left:auto; gap:21px}
+.org {font-size:13px; font-weight:800; color:var(--secondary); letter-spacing:.4px}
+aside {position:fixed; z-index:2; inset:var(--bar) auto 0 0; width:var(--rail); background:var(--paper); border-right:1px solid var(--line); display:flex; flex-direction:column}
+.progress {padding:25px 25px 23px; font-size:13px; border-bottom:1px solid var(--line)}
+.progress>div {gap:12px}
+#count {margin-left:auto; font:600 13px var(--mono); color:var(--blue)}
+progress {display:block; width:100%; height:6px; margin-top:13px; background:var(--line); border:0; border-radius:10px; overflow:hidden; accent-color:var(--blue)}
+progress::-webkit-progress-bar {background:var(--line)}
+progress::-webkit-progress-value {background:var(--blue); border-radius:10px}
+nav {padding:4px 12px 32px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent}
+summary {display:flex; align-items:center; padding:18px 12px 10px; list-style:none; font-weight:800; font-size:14px}
+summary::-webkit-details-marker {display:none}
+summary svg {margin-left:auto; width:16px; color:var(--secondary)}
+details[open] summary svg {transform:rotate(90deg)}
+nav a {display:flex; gap:12px; align-items:center; border-radius:9px; padding:10px 13px; color:var(--secondary); font-size:13px; line-height:1.55; font-weight:600; text-decoration:none; margin:2px 0}
+nav a span {font:500 12px var(--mono); color:var(--secondary); width:18px; display:grid; place-items:center}
+nav a:hover {background:var(--wash)}
+nav a[aria-current] {background:var(--pale); color:var(--blue); font-weight:800}
+nav [aria-current] span {color:inherit; font-weight:700}
+nav a .done {color:var(--green)}
+main {margin-left:var(--rail); padding:calc(var(--bar) + 30px) clamp(22px,4vw,78px) 55px}
+main>* {max-width:1120px; margin-inline:auto}
+.intro {display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:28px}
+.crumb {font-size:13px; color:var(--secondary); font-weight:650; gap:9px}
+.crumb svg:first-child,#group {color:var(--blue)}
+.crumb svg:nth-of-type(2) {width:14px}
+h1 {font-size:clamp(32px,3.1vw,46px); letter-spacing:-.045em; line-height:1.2; margin:11px 0 10px; font-weight:800}
+.intro p {font-size:15px; color:var(--secondary); margin:0; max-width:620px; line-height:1.7}
+.blocks {width:22%; height:auto; max-width:230px; stroke:none; margin-right:2%}
+.blocks text {font:800 23px Jakarta; fill:white; letter-spacing:-1px}
+.lab {display:grid; grid-template-columns: minmax(0,1.46fr) minmax(315px,1fr); background:var(--paper); border:1px solid var(--line); border-radius:19px; overflow:hidden; box-shadow:0 6px 22px #1a355409}
+.editor,article pre {color:#edf3ff; background:var(--navy)}
+.editor {min-width:0; display:flex; flex-direction:column}
+.file {padding:0 21px; min-height:51px; border-bottom:1px solid #ffffff20; gap:10px; font:500 13px var(--mono)}
+.file button {margin-left:auto; font:600 12px Jakarta; color:#c0cde3; padding:8px 0 8px 12px}
+.file button:hover:not(:disabled) {color:white}
+.file button svg {width:16px}
+pre,code,input,select {font-family:var(--mono)}
+pre {margin:0; overflow:auto; scrollbar-width:thin; tab-size:2}
+#code,#fullcode {font:450 clamp(12px,1vw,14px)/1.77 var(--mono); padding:18px 22px 20px 0; counter-reset:lines; scrollbar-color:#4a5a78 transparent}
+#code {max-height:400px; flex:1; min-height:300px; outline-offset:-4px}
+.line {display:block; min-height:1.77em; width:max-content; padding-right:16px}
+.line::before {counter-increment:lines; content:counter(lines); color:#8494af; text-align:right; display:inline-block; user-select:none; width:42px; margin-right:21px; font-size:.9em}
+.str {color:#96ebcb}.keyword {color:#c6abff}.type {color:#7cd6ff}.num {color:#ffc687}.fn {color:#88baff}.comment {color:#a2b4d2}
+#demo {padding:24px; min-width:0}
+h2 {font-size:19px; gap:10px; line-height:1.5; font-weight:800; letter-spacing:-.025em; margin:0 0 18px}
+h2 svg {color:var(--blue); width:21px; height:21px}
+#fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr)); gap:12px}
+label {font-size:12px; color:var(--secondary); font-weight:700; min-width:0}
+input,select {display:block; width:100%; min-width:0; border:1px solid var(--line); border-radius:9px; padding:9px 12px; margin-top:6px; background:var(--paper); color:var(--ink); font-size:14px; font-weight:500; height:42px}
+.actions {gap:10px; margin:17px 0 22px}
+.primary,.actions .icon {height:43px}
+.primary {padding:0 19px; background:#2759e8; color:white; border-radius:10px; gap:9px}
+.primary:hover:not(:disabled) {color:white; background:#1943c8}
+.primary svg {width:17px}
+#run {flex:1}
+.actions .icon {width:45px}
+.result {background:var(--wash); padding:14px 16px; border-radius:11px; min-height:133px}
+.result>div {gap:7px; font-weight:750; font-size:13px}
+.result svg {width:16px; color:var(--secondary)}
+#status {margin-left:auto; color:var(--green); font-size:11px; font-weight:700}
+#status:not(:empty)::before {content:''; display:inline-block; margin-right:6px; width:6px; height:6px; border-radius:50%; background:currentColor; vertical-align:2px}
+#output {white-space:pre-wrap; overflow-wrap:anywhere; margin-top:9px; font:500 13px/1.7 var(--mono)}
+.tabs {margin-top:25px; display:flex; gap:30px; border-bottom:1px solid var(--line); scroll-margin-top:calc(var(--bar) + 12px)}
+.tabs button {color:var(--secondary); padding:13px 3px; border-bottom:3px solid transparent; margin-bottom:-1px}
+.tabs button[aria-pressed=true] {color:var(--blue); border-color:currentColor}
+article {line-height:1.85; padding:6px 0; overflow-wrap:anywhere}
+article p,article li {max-width:78ch}
+article p {margin:15px 0}
+article h2,article h3 {margin-top:18px}
+article code {font-size:.9em; background:var(--pale); padding:1px 5px; border-radius:4px}
+article pre {padding:16px 20px; border-radius:12px; font-size:13px}
+article pre code {background:none; padding:0; font-size:inherit}
+article table {display:block; overflow-x:auto; border-collapse:collapse; font-size:14px; margin:18px 0}
+th,td {text-align:left; padding:10px 14px; border:1px solid var(--line); background:var(--paper); min-width:75px}
+th {background:var(--pale)}
+#options {display:flex; flex-wrap:wrap; gap:10px}
+#options button {padding:12px 18px; background:var(--paper); border:1px solid var(--line); border-radius:9px}
+#options .correct {color:var(--green); border-color:currentColor}
+#options .wrong {color:var(--red); border-color:currentColor}
+footer {border-top:1px solid var(--line); margin-top:16px; padding-top:22px; justify-content:space-between; gap:12px}
+#prev svg {transform:rotate(180deg)}
+@media (max-width:1120px) {
+  :root {--rail:236px}
+  main {padding-inline:24px}
+  nav a {font-size:12px; gap:7px; padding-inline:8px}
+  #demo {padding:19px}
+  .blocks {margin:0}
+  .line::before {width:29px; margin-right:14px}
+}
+@media (max-width:890px) {
+  :root {--bar:60px; --rail:min(310px,88vw)}
+  .mobile {display:inline-flex; border:none}
+  header {padding:0 16px 0 9px; gap:8px}
+  aside {display:none; top:0; z-index:5}
+  .open aside {display:flex}
+  .open {overflow:hidden}
+  .open #shade {display:block; background:#081b4080; position:fixed; inset:0; z-index:4; width:100%}
+  nav a {font-size:14px; padding:11px 14px; gap:12px}
+  .progress {padding:12px 18px 20px}
+  main {margin:0}
+  .brand {font-size:21px; gap:6px}
+  .brand svg {width:28px; height:28px}
+}
+@media (max-width:720px) {
+  .course,.blocks {display:none}
+  .right {gap:12px}
+  .org {font-size:12px}
+  main {padding:calc(var(--bar) + 22px) 16px 36px}
+  .intro {margin-bottom:19px}
+  .intro p,article {font-size:14px}
+  h1 {font-size:29px; margin-top:9px}
+  .lab {grid-template-columns:minmax(0,1fr); border-radius:15px}
+  .file {min-height:43px; padding:0 16px}
+  #code {max-height:285px; min-height:0; flex:auto; padding-block:13px; font-size:12px}
+  #demo {padding:17px}
+  #demo h2 {font-size:17px; margin-bottom:12px}
+  .actions {margin:14px 0}
+  .tabs {gap:0; justify-content:space-between; margin-top:12px}
+  .tabs button {font-size:13px; gap:5px}
+  .tabs svg {width:16px}
+  input,select {font-size:16px}
+  footer button {font-size:12px; gap:4px}
+  footer .primary {padding:0 10px; height:auto; min-height:43px}
+  .result {min-height:0; scroll-margin-bottom:20px}
+  .line {width:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding-left:43px; text-indent:-43px; padding-right:0}
+  .line::before {text-indent:0}
+}
+@media (max-width:370px) { .tabs svg {display:none} }
