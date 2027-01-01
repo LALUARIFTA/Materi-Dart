@@ -7,8 +7,9 @@ Kurikulum ALPRO UKM PC dari program pertama hingga kasir multi-produk. Ada **46 
 [Buka DartLab](https://laluarifta.github.io/Materi-Dart/) untuk langsung mencoba demo dan kuis. Untuk belajar tanpa internet, unduh [berkas HTML](docs/index.html) melalui **Download raw file** di GitHub, lalu buka `index.html` di browser.
 
 1. Pilih materi dari daftar. Di ponsel, buka menu di kiri atas.
-2. Ketik langsung di editor [DartPad](https://dartpad.dev/), misalnya ganti `jumlah++` dengan `jumlah += 2`, lalu tekan **Run**. Periksa hasil di **Output** atau pesan kesalahan di **Problems**. **Kode awal** mengembalikan contoh yang dibuka.
-3. Buka **Materi** untuk penjelasan, **Kode terminal** untuk program lengkap, atau **Kuis** untuk menguji pemahaman. Jawaban benar menambah progres di browser ini jika penyimpanan lokal diizinkan.
+2. Baca **Materi** dari atas. Ikuti perubahan nilai pada contoh, lalu jawab **Cek pemahaman** dengan kata-katamu sendiri. Pilih **Buka jawaban dan alasannya** untuk membandingkan penalaranmu.
+3. Ketik langsung di editor [DartPad](https://dartpad.dev/), misalnya ganti `jumlah++` dengan `jumlah += 2`, lalu tekan **Run**. Periksa hasil di **Output** atau pesan kesalahan di **Problems**. **Kode awal** mengembalikan contoh yang dibuka.
+4. Buka **Kode terminal** untuk program lengkap atau **Kuis** untuk menguji pemahaman. Membuka pembahasan tidak mengubah progres. Jawaban kuis yang benar menambah progres di browser ini jika penyimpanan lokal diizinkan.
 
 Materi dan kuis bisa digunakan tanpa internet. Editor memerlukan koneksi untuk memuat DartPad. Perubahan di editor tidak mengubah contoh asli; salin pekerjaan sebelum berpindah materi, mengganti contoh, atau memuat ulang halaman.
 

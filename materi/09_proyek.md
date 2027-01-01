@@ -6,6 +6,23 @@
 
 ## 43 · Menyimpan dan memulihkan data
 
+### Membedakan data yang sedang dipakai dan data yang disimpan
+
+Saat kamu mengubah stok di dalam `Map`, perubahan terjadi pada objek yang sedang dipakai program. Ketika program ditutup, objek di memori itu tidak otomatis tersedia lagi. Agar data bisa dibuka kembali, kita perlu mengubahnya menjadi bentuk yang dapat disimpan, menulisnya, lalu membacanya lagi.
+
+Bayangkan kamu memotret papan stok pada pagi hari. Ketika jumlah di papan berubah siang hari, angka dalam foto tidak ikut berubah. Fungsi `simpan` bekerja seperti membuat foto itu. Ia menghasilkan teks JSON, tetapi **belum menulis berkas**. Penulisan ke disk adalah langkah lain.
+
+| Langkah | Bentuk data |
+| --- | --- |
+| Sebelum disimpan | `Map` dengan nama barang dan jumlah |
+| Sesudah `jsonEncode` | Teks JSON yang disertai nomor versi |
+| Sesudah `jsonDecode` | Nilai Dart yang bentuknya masih perlu diperiksa |
+| Sesudah `pulihkan` berhasil | `Map<String, int>` baru yang memenuhi aturan stok |
+
+Istilah *serialisasi* berarti mengubah nilai menjadi bentuk yang dapat disimpan atau dikirim. Arah sebaliknya disebut *deserialisasi*.
+
+### Membaca contoh
+
 [Buka contoh penyimpanan](../contoh/43_penyimpanan.dart). `jsonEncode` mengubah data menjadi teks. Teks itu merekam keadaan **pada saat disimpan**, bukan referensi ke objek. Karena itu mengubah stok Teh menjadi 9 setelah `simpan` tidak mengubah hasil pemulihan, yaitu `{Teh: 2, Roti: 0}`.
 
 Sediakan nomor versi agar program tidak diam-diam membaca data berformat baru dengan aturan lama. `pulihkan` memeriksa bentuk luar, lalu memastikan setiap nama tidak kosong dan setiap stok adalah bilangan bulat nonnegatif. `Map<String, dynamic>` hanya menjamin tipe kunci; belum ada jaminan nilai di dalamnya benar. Kembalikan peta baru hanya setelah **seluruh** entri lolos. Dua percobaan terakhir menghasilkan `Stok tidak sah: Teh` dan `Skema tidak didukung`.
@@ -34,7 +51,30 @@ Hasilnya `{Teh: 7}`. `finally` membersihkan contoh, sehingga ini latihan baca-tu
 
 **Latihan:** coba data versi 2 dengan stok yang tampak sah, lalu versi 1 dengan stok `0`. Versi 2 harus ditolak, sedangkan nol sah. Sebelum mendukung versi baru, tulis aturan migrasi beserta contoh data lama.
 
+### Cek pemahaman
+
+Mengapa `pulihkan` membuat peta baru, bukan langsung menimpa stok aktif satu per satu? Bayangkan Teh bernilai 5, tetapi Roti bernilai −1.
+
+<details>
+<summary>Buka jawaban dan alasannya</summary>
+
+Jika Teh langsung ditulis lalu Roti ditolak, stok aktif sudah terlanjur berubah sebagian. Dengan menyiapkan peta baru, kita bisa membuang keseluruhan hasil yang gagal. Ganti data aktif hanya setelah semua isinya lolos pemeriksaan.
+
+</details>
+
 ## 44 · Respons HTTP dan kontrak API
+
+### Membaca jawaban layanan seperti membaca surat balasan
+
+Aplikasi kasir bertanya kepada layanan gudang: “Berapa stok Teh?” **API** adalah kesepakatan tentang cara mengajukan pertanyaan dan membaca jawabannya. **HTTP** adalah aturan pertukaran pesan yang sering dipakai. Alamat tujuan untuk operasi tertentu disebut *endpoint*.
+
+Dalam contoh, satu jawaban diwakili oleh dua bidang: `status` dan `isi`. Status mirip keterangan di bagian luar surat. Isinya adalah pesan yang mungkin perlu kita baca. Urutan pemeriksaan penting karena tidak setiap surat berisi format yang sama.
+
+Telusuri `(status: 200, isi: '{"stok":0}')`. Status 200 mengizinkan kita lanjut membaca. `jsonDecode` menghasilkan objek yang memiliki kunci `stok`. Nilainya berupa bilangan bulat dan tidak negatif. Jadi hasilnya **angka nol**, bukan `null`. Produk dikenal meskipun saat ini habis.
+
+Latihan editor tidak menghubungi server. Kita bisa mengubah jawaban contoh sendiri untuk mempelajari berbagai kemungkinan tanpa perlu membuat akun atau memasang server.
+
+### Membaca contoh
 
 [Buka pembaca respons](../contoh/44_respons_api.dart). Aplikasi perlu membedakan **produk habis**, **produk tidak dikenal**, **layanan gagal**, dan **data rusak**. Mengganti semuanya dengan angka nol membuat kasir melaporkan kondisi yang salah. Di sini kita menetapkan kontrak untuk satu endpoint stok; tidak semua API menggunakan aturan yang sama.
 
@@ -61,7 +101,35 @@ Pemilik `http.Client` menutupnya dengan `close()` setelah semua permintaan seles
 
 **Latihan:** berikan respons 200 dengan isi `{"stok":-3}`, lalu respons 404 berisi HTML. Yang pertama ditolak, yang kedua tetap `null`. Jelaskan mengapa urutan pengecekan status dan JSON penting.
 
+### Cek pemahaman
+
+Bagaimana hasil program untuk `(status: 200, isi: '{}')` dan `(status: 404, isi: '{}')`? Mengapa teks yang sama menghasilkan dua keputusan?
+
+<details>
+<summary>Buka jawaban dan alasannya</summary>
+
+Status 200 berarti program mengharapkan data stok. Objek kosong tidak mempunyai bidang itu sehingga muncul `Stok tidak valid`. Status 404 ditangani lebih dahulu sebagai produk tidak ditemukan; keluaran menjadi `Tidak ditemukan`. Makna respons berasal dari status **dan** aturan isi, bukan teks saja.
+
+</details>
+
 ## 45 · Respons yang datang terlambat
+
+### Pesanan terakhir belum tentu selesai terakhir
+
+Kamu meminta dua orang mencari barang. Orang pertama mencari semua jenis teh. Beberapa saat kemudian kamu mempersempit permintaan menjadi teh hijau. Jika jawaban pertama datang paling akhir, apakah daftar semua teh masih layak menggantikan hasil terbaru? Untuk kotak pencarian ini, jawabannya tidak.
+
+Kita bisa memberi nomor urut saat permintaan dimulai. Nomor yang dibawa setiap permintaan tetap, sedangkan nomor terbaru di layar terus berubah.
+
+| Peristiwa | Nomor terbaru | Keputusan |
+| --- | ---: | --- |
+| A meminta Teh | 1 | A menyimpan 1 |
+| B meminta Teh hijau | 2 | B menyimpan 2 |
+| B selesai | 2 | 2 sama dengan 2, tampilkan hasil |
+| A selesai | 2 | 1 berbeda dari 2, abaikan hasil lama |
+
+`++_versi` berarti naikkan angka dahulu, baru gunakan nilai barunya. `versiSaya` dibuat tersendiri untuk setiap pemanggilan fungsi. Dengan demikian, kedua pekerjaan bisa mengingat nomor yang berbeda meski memakai objek layar yang sama.
+
+### Membaca contoh
 
 Pengguna mengetik “Teh”, lalu “Teh hijau”. Permintaan A dimulai lebih dahulu tetapi selesai setelah B. Jika setiap `await` langsung menulis ke layar, hasil lama akan menggantikan hasil terbaru. Ini contoh *race condition* meskipun kode berjalan dalam satu isolate: saat menunggu, pemanggilan lain boleh mengubah keadaan.
 
@@ -71,7 +139,33 @@ Pengguna mengetik “Teh”, lalu “Teh hijau”. Permintaan A dimulai lebih da
 
 **Latihan:** ganti `awal.complete('Teh');` dengan `awal.completeError(TimeoutException('A'));`. Hasil layar tidak berubah. Pindahkan kesalahan ke B dan biarkan A sukses: hasil akhir harus `Waktu habis`. Jangan memakai strategi ini untuk pembayaran; transaksi yang sudah dikirim perlu diketahui statusnya meskipun pemakai berganti layar.
 
+### Cek pemahaman
+
+Bagaimana jika A selesai sebelum B, tetapi B sudah dimulai? Apakah program boleh menampilkan hasil A sementara sambil menunggu B?
+
+<details>
+<summary>Buka jawaban dan alasannya</summary>
+
+Dalam kebijakan contoh ini **tidak**. Begitu B dimulai, nomor terbaru sudah 2. A membawa 1 sehingga diabaikan, meskipun B belum memberi jawaban. Jika belum pernah ada hasil, layar tetap menampilkan `Belum ada` hingga B selesai. Bandingkan nomor saat permintaan dimulai, bukan saat jawaban diterima.
+
+</details>
+
 ## 46 · Proyek akhir: transaksi kasir
+
+### Memecah proyek besar menjadi keputusan kecil
+
+Jika program kasir lengkap terasa panjang, mulai dari satu pertanyaan: **kapan stok boleh berkurang?** Jawabannya bukan saat barang masuk keranjang, melainkan setelah semua barang tersedia dan pembayaran cukup. Gunakan aturan itu untuk menentukan susunan kode sebelum memikirkan tampilan struk.
+
+Kenali bagian program dari sudut pandang satu pesanan:
+
+1. `Toko()` membuat satu toko. `_harga` menjawab “berapa rupiah per barang?”, sedangkan `_stok` menjawab “berapa yang masih tersedia?”. Kuncinya sama, tetapi satuan nilainya berbeda.
+2. `{'Sampo': 2, 'Teh': 1}` adalah **permintaan pembeli**, bukan data persediaan. Mengubah isi keranjang tidak boleh langsung mengubah stok toko.
+3. `bayar` membaca setiap pasangan nama dan jumlah. `MapEntry(key: nama, value: jumlah)` mengambil kunci sebagai `nama` dan nilai sebagai `jumlah`. `return Ditolak(...)` keluar dari fungsi tanpa meneruskan langkah pembayaran.
+4. Bila semua pemeriksaan berhasil, perbarui stok dan kembalikan `Lunas`. Fungsi `coba` mengubah jawaban itu menjadi pesan yang dibaca pembeli.
+
+Untuk percobaan pertama, baca bagian `main()` dari bawah editor. Cari tiga pemanggilan `coba`, lalu ikuti hanya satu transaksi sampai selesai. Setelah memahami satu jalur, baru bandingkan dengan dua lainnya.
+
+### Membaca contoh
 
 **Tugas:** kelola beberapa produk dalam satu transaksi. Gabungkan peta stok, validasi, kelas, pola objek, dan pengujian batas. Baca spesifikasi terlebih dahulu, tulis rancangan sendiri, lalu bandingkan dengan [implementasi lengkap](../contoh/46_kasir.dart).
 
@@ -102,3 +196,14 @@ Jalankan tiga transaksi berikut pada **objek toko yang sama**. Membuat objek bar
 **Tantangan mandiri:** tambahkan diskon anggota 5% sebelum pajak, dibulatkan sekali ke rupiah terdekat. Uji pesanan kedua di toko baru. Diskon Rp650, dasar pajak Rp12350, pajak Rp1235, total Rp13585, kembali Rp1415. Periksa juga pembayaran pas dan Rp1 kurang.
 
 **Kriteria selesai:** ketiga transaksi lulus, setiap penolakan tidak mengubah stok, perhitungan dapat diuji tanpa terminal, dan kamu dapat menjelaskan kapan dua tahap ini tidak cukup. Dalam program satu isolate tanpa `await` di antara kedua tahap, tindakan lain tidak menyela fungsi. Untuk dua kasir yang memakai basis data bersama, gunakan transaksi pada penyimpanan bersama dan identitas transaksi unik untuk mencegah pembayaran ganda.
+
+### Cek pemahaman
+
+Setelah tiga transaksi bawaan selesai, tambahkan `coba({'Teh': 2}, 6600);` di akhir `main`. Berapa kembalian dan stok akhir? Bagaimana jika tunainya Rp6599?
+
+<details>
+<summary>Buka jawaban dan alasannya</summary>
+
+Tersisa dua teh sebelum percobaan tambahan. Subtotal Rp6000 dan pajak Rp600 menghasilkan total **Rp6600**. Jika dibayar pas, kembaliannya Rp0 dan stok kedua produk menjadi nol. Jika baris itu **diganti** dengan pembayaran Rp6599 lalu program dijalankan dari awal, pembayaran kurang Rp1. Stok tetap nol sampo dan dua teh. Jangan menambahkan kedua percobaan sekaligus, karena transaksi yang berhasil sudah menghabiskan teh.
+
+</details>
