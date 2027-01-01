@@ -7,13 +7,13 @@ Materi ALPRO UKM PC, dikembangkan dari latihan kelas A 2022 dan UTS kelas A–B.
 [Buka DartLab](https://laluarifta.github.io/Materi-Dart/) untuk langsung mencoba demo dan kuis. Untuk belajar tanpa internet, unduh [berkas HTML](docs/index.html) melalui **Download raw file** di GitHub, lalu buka `index.html` di browser.
 
 1. Pilih materi dari daftar. Di ponsel, buka menu di kiri atas.
-2. Ubah nilai pada **Demo interaktif**, perhatikan argumen di kode, lalu tekan **Jalankan**. Tombol panah melingkar mengembalikan nilai awal.
-3. Pilih **Edit kode** untuk membuka [DartPad](https://dartpad.dev/) di halaman yang sama. Ubah program, misalnya ganti `jumlah++` dengan `jumlah += 2`, lalu tekan **Run**. Periksa keluaran di konsol atau pesan kesalahan di **Problems**. **Kode awal** mengembalikan contoh yang dibuka.
+2. Ketik langsung di editor [DartPad](https://dartpad.dev/), misalnya ganti `jumlah++` dengan `jumlah += 2`, lalu tekan **Run**. Periksa hasil di **Output** atau pesan kesalahan di **Problems**. **Kode awal** mengembalikan contoh yang dibuka.
+3. **Demo cepat** menghitung dengan contoh asli secara terpisah. Untuk memakai nilai isian dalam kode, pilih **Muat nilai demo ke editor**.
 4. Buka **Materi** untuk penjelasan, **Kode terminal** untuk program lengkap, atau **Kuis** untuk menguji pemahaman. Jawaban benar menambah progres di browser ini jika penyimpanan lokal diizinkan.
 
 Demo cepat dan kuis bisa digunakan tanpa internet. Editor memerlukan koneksi untuk memuat DartPad. Perubahan di editor tidak mengubah contoh asli; salin pekerjaan sebelum berpindah materi, mengganti contoh atau nilai demo, atau memuat ulang halaman.
 
-Di tab **Kode terminal**, pilih **Edit dan jalankan di browser**. Karena browser tidak menyediakan `dart:io`, contoh yang membaca terminal menggunakan daftar `masukan` di awal kode editor. Ubah isinya untuk menguji masukan lain. Kode yang ditampilkan di tab tetap versi asli untuk Dart SDK.
+Di tab **Kode terminal**, pilih **Muat versi terminal ke editor**. Karena browser tidak menyediakan `dart:io`, contoh yang membaca terminal menggunakan daftar `masukan` di awal kode editor. Ubah isinya untuk menguji masukan lain. Kode yang ditampilkan di tab tetap versi asli untuk Dart SDK.
 
 ## Praktik lewat terminal
 
