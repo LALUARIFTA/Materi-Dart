@@ -11,13 +11,13 @@
   color-scheme:dark;
 }
 body {margin:0; background:var(--wash); color:var(--ink); font:500 15px/1.65 Jakarta,sans-serif}
-button,input,select {font:inherit; color:inherit}
-button,summary,select {cursor:pointer}
+button {font:inherit; color:inherit}
+button,summary {cursor:pointer}
 button,a {touch-action:manipulation}
 button {display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0; background:none; border:none; font-size:14px; font-weight:700}
 button:hover:not(:disabled),a:hover {color:var(--blue)}
 button:disabled {opacity:.5; cursor:default}
-button:focus-visible,summary:focus-visible,a:focus-visible,input:focus,select:focus,pre:focus-visible {outline:3px solid #629aff; outline-offset:2px}
+button:focus-visible,summary:focus-visible,a:focus-visible,pre:focus-visible {outline:3px solid #629aff; outline-offset:2px}
 a {color:var(--blue); text-underline-offset:3px}
 svg {width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex:none}
 .symbols {position:absolute; width:0; height:0}
@@ -25,7 +25,7 @@ svg {width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.85;
 .icon:hover {background:var(--wash)}
 .mobile,#shade {display:none}
 header {position:fixed; inset:0 0 auto; z-index:3; height:var(--bar); border-bottom:1px solid var(--line); background:var(--paper); display:flex; align-items:center; padding:0 3.3vw 0 28px}
-.brand,.right,.progress>div,.crumb,.file,.actions,.result>div,h2,footer {display:flex; align-items:center}
+.brand,.right,.progress>div,.crumb,h2,footer {display:flex; align-items:center}
 .brand {color:var(--ink); text-decoration:none; gap:10px; font-size:24px; letter-spacing:-1px; font-weight:800}
 .brand svg {width:34px; height:34px}
 .course {border-left:1px solid var(--line); padding-left:20px; margin-left:21px; color:var(--secondary); font-size:14px; font-weight:600}
@@ -59,38 +59,24 @@ h1 {font-size:clamp(32px,3.1vw,46px); letter-spacing:-.045em; line-height:1.2; m
 .intro p {font-size:15px; color:var(--secondary); margin:0; max-width:620px; line-height:1.7}
 .blocks {width:22%; height:auto; max-width:230px; stroke:none; margin-right:2%}
 .blocks text {font:800 23px Jakarta; fill:white; letter-spacing:-1px}
-.lab {display:grid; grid-template-columns:minmax(0,1fr) 315px; background:var(--paper); border:1px solid var(--line); border-radius:19px; overflow:hidden; box-shadow:0 6px 22px #1a355409}
+.lab {background:var(--paper); border:1px solid var(--line); border-radius:19px; overflow:hidden; box-shadow:0 6px 22px #1a355409}
 #playground,article pre {color:#edf3ff; background:var(--navy)}
-#demo>p {font-size:13px; color:var(--secondary); margin:-8px 0 16px}
-#apply,#edit-terminal,#retry {color:var(--blue); margin:12px 0}
+#edit-terminal,#retry {color:var(--blue); margin:12px 0}
 #retry {color:#afcfff}
 #input-note {font-size:14px; margin:0 0 12px; color:var(--secondary)}
-pre,code,input,select {font-family:var(--mono)}
+pre,code {font-family:var(--mono)}
 pre {margin:0; overflow:auto; scrollbar-width:thin; tab-size:2}
 #code,#fullcode {font:450 clamp(12px,1vw,14px)/1.77 var(--mono); padding:18px 22px 20px 0; counter-reset:lines; scrollbar-color:#4a5a78 transparent}
 #code {max-height:400px; flex:1; min-height:300px; outline-offset:-4px}
 .line {display:block; min-height:1.77em; width:max-content; padding-right:16px}
 .line::before {counter-increment:lines; content:counter(lines); color:#8494af; text-align:right; display:inline-block; user-select:none; width:42px; margin-right:21px; font-size:.9em}
 .str {color:#96ebcb}.keyword {color:#c6abff}.type {color:#7cd6ff}.num {color:#ffc687}.fn {color:#88baff}.comment {color:#a2b4d2}
-#demo {padding:24px; min-width:0}
 h2 {font-size:19px; gap:10px; line-height:1.5; font-weight:800; letter-spacing:-.025em; margin:0 0 18px}
 h2 svg {color:var(--blue); width:21px; height:21px}
-#fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr)); gap:12px}
-label {font-size:12px; color:var(--secondary); font-weight:700; min-width:0}
-input,select {display:block; width:100%; min-width:0; border:1px solid var(--line); border-radius:9px; padding:9px 12px; margin-top:6px; background:var(--paper); color:var(--ink); font-size:14px; font-weight:500; height:42px}
-.actions {gap:10px; margin:17px 0 22px}
-.primary,.actions .icon {height:43px}
+.primary {height:43px}
 .primary {padding:0 19px; background:#2759e8; color:white; border-radius:10px; gap:9px}
 .primary:hover:not(:disabled) {color:white; background:#1943c8}
 .primary svg {width:17px}
-#run {flex:1}
-.actions .icon {width:45px}
-.result {background:var(--wash); padding:14px 16px; border-radius:11px; min-height:133px}
-.result>div {gap:7px; font-weight:750; font-size:13px}
-.result svg {width:16px; color:var(--secondary)}
-#status {margin-left:auto; color:var(--green); font-size:11px; font-weight:700}
-#status:not(:empty)::before {content:''; display:inline-block; margin-right:6px; width:6px; height:6px; border-radius:50%; background:currentColor; vertical-align:2px}
-#output {white-space:pre-wrap; overflow-wrap:anywhere; margin-top:9px; font:500 13px/1.7 var(--mono)}
 .tabs {margin-top:25px; display:flex; gap:30px; border-bottom:1px solid var(--line); scroll-margin-top:calc(var(--bar) + 12px)}
 .tabs button {color:var(--secondary); padding:13px 3px; border-bottom:3px solid transparent; margin-bottom:-1px}
 .tabs button[aria-pressed=true] {color:var(--blue); border-color:currentColor}
@@ -120,12 +106,10 @@ footer {border-top:1px solid var(--line); margin-top:16px; padding-top:22px; jus
 #workspace iframe {display:block; position:absolute; inset:0; width:100%; height:100%; border:none}
 #pad-loading:not([hidden]) {position:absolute; inset:0; z-index:1; padding:12px; background:var(--navy); overflow:auto}
 #retry[hidden] {display:none}
-@media (max-width:1050px) { .lab {grid-template-columns:minmax(0,1fr)} }
 @media (max-width:1120px) {
   :root {--rail:236px}
   main {padding-inline:24px}
   nav a {font-size:12px; gap:7px; padding-inline:8px}
-  #demo {padding:19px}
   .blocks {margin:0}
   .line::before {width:29px; margin-right:14px}
 }
@@ -151,23 +135,18 @@ footer {border-top:1px solid var(--line); margin-top:16px; padding-top:22px; jus
   .intro {margin-bottom:19px}
   .intro p,article {font-size:14px}
   h1 {font-size:29px; margin-top:9px}
-  .lab {grid-template-columns:minmax(0,1fr); border-radius:15px}
+  .lab {border-radius:15px}
   #restore span {display:none}
   #workspace {height:72svh; min-height:460px}
   .editor-bar {gap:6px; padding:8px 10px 0}
   #editor-title {font-size:15px}
   #editor-help {margin:4px 12px 10px; font-size:12px}
   #code {max-height:285px; min-height:0; flex:auto; padding-block:13px; font-size:12px}
-  #demo {padding:17px}
-  #demo h2 {font-size:17px; margin-bottom:12px}
-  .actions {margin:14px 0}
   .tabs {gap:0; justify-content:space-between; margin-top:12px}
   .tabs button {font-size:13px; gap:5px}
   .tabs svg {width:16px}
-  input,select {font-size:16px}
   footer button {font-size:12px; gap:4px}
   footer .primary {padding:0 10px; height:auto; min-height:43px}
-  .result {min-height:0; scroll-margin-bottom:20px}
   .line {width:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding-left:43px; text-indent:-43px; padding-right:0}
   .line::before {text-indent:0}
 }

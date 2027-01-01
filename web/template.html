@@ -12,14 +12,10 @@
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 11-11a2.8 2.8 0 0 1 4 4L8 19l-5 1Zm9-9 4 4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
-  <symbol id="i-run" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
-  <symbol id="i-output" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
-  <symbol id="i-controls" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
@@ -54,7 +50,7 @@
       <path d="M46 20v16m-8-8h16m141 4v12m-6-6h12M22 73v10m-5-5h10" stroke="#5395ff" stroke-width="3" stroke-linecap="round"/>
     </svg>
   </section>
-  <section class="lab" aria-label="Demo Dart">
+  <section class="lab" aria-label="Editor Dart">
     <div id="playground">
       <div class="editor-bar">
         <svg><use href="#i-logo"/></svg><h2 id="editor-title"></h2>
@@ -67,14 +63,6 @@
         </div>
       </div>
     </div>
-    <form id="demo">
-      <h2><svg><use href="#i-controls"/></svg>Demo cepat</h2>
-      <p>Hitung dengan contoh asli tanpa mengubah isi editor.</p>
-      <div id="fields"></div>
-      <div class="actions"><button class="primary" id="run"><svg><use href="#i-run"/></svg>Jalankan</button><button type="reset" class="icon" aria-label="Atur ulang nilai" title="Atur ulang nilai"><svg><use href="#i-reset"/></svg></button></div>
-      <div class="result"><div><svg><use href="#i-output"/></svg>Output<span id="status"></span></div><pre role="status" id="output"></pre></div>
-      <button type="button" id="apply">Muat nilai demo ke editor</button>
-    </form>
   </section>
   <div class="tabs" aria-label="Bagian pelajaran">
     <button data-panel="reading"><svg><use href="#i-book"/></svg>Materi</button>
@@ -92,7 +80,6 @@
   <footer><button id="prev"><svg><use href="#i-next"/></svg>Sebelumnya</button><button id="next" class="primary"></button></footer>
 </main>
 <script id="lessons" type="application/json">@@data@@</script>
-<script>@@dart@@</script>
 <script>@@app@@</script>
 </body>
 </html>

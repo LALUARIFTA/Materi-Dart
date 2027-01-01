@@ -2,7 +2,7 @@ const $ = selector => document.querySelector(selector);
 const {lessons, groups} = JSON.parse($('#lessons').textContent);
 const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const pad = n => String(n).padStart(2, '0');
-let lesson, number, code, runId = 0;
+let lesson, number;
 const done = new Set();
 let dark = false;
 try {
@@ -82,81 +82,20 @@ function highlight(target, source) {
   }
   target.replaceChildren(fragment);
 }
-function field([label, initial, min, max, step = 1], i) {
-  const id = `value${i}`;
-  let control;
-  if (typeof initial === 'boolean') {
-    control = `<select id="${id}"><option>${initial}</option><option>${!initial}</option></select>`;
-  } else if (typeof initial === 'number') {
-    control = `<input id="${id}" type="number" value="${initial}" min="${min}" max="${max}" step="${step}" required>`;
-  } else {
-    control = `<input id="${id}" type="text" maxlength="240" autocomplete="off">`;
-  }
-  return `<label>${label}${control}</label>`;
-}
-function values() {
-  return lesson.fields.map(([,initial], i) => {
-    const field = $(`#value${i}`);
-    if (typeof initial === 'boolean') return field.value === 'true';
-    if (typeof initial === 'number') return field.valueAsNumber;
-    return field.value;
-  });
-}
 function dartLiteral(value) {
   return typeof value === 'string' ? JSON.stringify(value).replaceAll('$', '\\$') : String(value);
 }
-function preview() {
-  $('#apply').disabled = false;
-  const args = values().map(dartLiteral).join(', ');
+function exampleCode() {
+  const args = lesson.args.map(dartLiteral).join(', ');
   const start = lesson.source.startsWith('Future') ? 'Future<void> main() async {\n  await ' : 'void main() {\n  ';
   const imports = lesson.entry === 'bacaProduk' ? "import 'dart:convert';\n\n" : '';
-  code = `${imports}${start}${lesson.entry}(${args});\n}\n\n${lesson.source}`;
-  highlight($('#code'), code);
+  return `${imports}${start}${lesson.entry}(${args});\n}\n\n${lesson.source}`;
 }
-function result(status, text) {
-  $('#status').textContent = status;
-  $('#output').textContent = text;
-}
-function edited() {
-  runId++;
-  $('#run').disabled = false;
-  const invalid = $('#fields :invalid');
-  if (invalid) {
-    $('#apply').disabled = true;
-    result('', `Masukkan ${invalid.step === 'any' ? 'angka' : 'bilangan bulat'} dari ${invalid.min} sampai ${invalid.max}.`);
-    return;
-  }
-  preview();
-  result('', 'Jalankan untuk melihat hasil baru.');
-}
-async function execute(showResult = false) {
-  if (!$('#demo').reportValidity()) return;
-  const id = ++runId;
-  $('#run').disabled = true;
-  result('Berjalan', 'Menunggu hasil…');
-  try {
-    const output = await window.runDemo(number, values());
-    if (id === runId) result('Selesai', output);
-  } catch (error) {
-    if (id === runId) result('Gagal', `Demo tidak dapat dijalankan: ${error.message}`);
-  } finally {
-    if (id === runId) {
-      $('#run').disabled = false;
-      if (showResult) $('.result').scrollIntoView({block: 'nearest'});
-    }
-  }
-}
-$('#demo').onsubmit = event => { event.preventDefault(); execute(true); };
-$('#demo').oninput = edited;
-// Reset bawaan browser selesai setelah event reset, sebelum bingkai berikutnya.
-$('#demo').onreset = () => requestAnimationFrame(() => { preview(); execute(); });
+
 // DartPad tidak menyediakan stdin. Pertahankan logika program dan ganti hanya I/O.
 function terminalSource() {
   if (!lesson.terminal.includes("'dart:io'")) return lesson.terminal;
-  const inputs = lesson.fields.map(([, initial], i) => {
-    const field = $(`#value${i}`);
-    return dartLiteral(field.validity.valid ? field.value : String(initial));
-  });
+  const inputs = lesson.args.map(value => dartLiteral(String(value)));
   return lesson.terminal
     .replace("import 'dart:io';", `// Satu nilai untuk setiap baris input terminal.
 final masukan = <String>[${inputs.join(', ')}].iterator;
@@ -202,7 +141,7 @@ function loadEditor() {
   frame.src = url;
   $('#workspace').append(frame);
   loadTimer = setTimeout(() => {
-    $('#pad-status').textContent = 'DartPad belum siap. Periksa koneksi internet atau kembali ke demo interaktif.';
+    $('#pad-status').textContent = 'DartPad belum siap. Periksa koneksi internet lalu coba lagi.';
     $('#retry').hidden = false;
   }, 30000);
 }
@@ -210,11 +149,11 @@ function openEditor(source, file, replace = false) {
   if (replace && !$('#restore').disabled && !confirm('Ganti isi editor dengan contoh ini?')) return;
   $('#editor-title').textContent = file;
   initialCode = source;
+  highlight($('#code'), source);
   // A new frame starts on Code instead of showing the previous lesson's output.
   loadEditor();
   if (replace) playground.scrollIntoView({block: 'start'});
 }
-$('#apply').onclick = () => openEditor(code, `${lesson.entry}.dart`, true);
 $('#edit-terminal').onclick = () => openEditor(terminalSource(), lesson.file, true);
 $('#retry').onclick = loadEditor;
 $('#restore').onclick = () => {
@@ -277,10 +216,6 @@ function render() {
   $('#group').textContent = groups[lesson.group];
   $('h1').textContent = lesson.title;
   $('#intro').textContent = lesson.intro;
-  $('#fields').innerHTML = lesson.fields.map(field).join('');
-  lesson.fields.forEach(([, initial], i) => {
-    if (typeof initial === 'string') $(`#value${i}`).defaultValue = initial;
-  });
   $('#reading').innerHTML = lesson.reading;
   $('#localfile').textContent = lesson.file;
   $('#input-note').hidden = !lesson.terminal.includes("'dart:io'");
@@ -288,10 +223,7 @@ function render() {
   highlight($('#fullcode'), lesson.terminal);
   $('#prev').disabled = number === 1;
   navigation();
-  preview();
-  $('#code').scrollTo(0, 0);
-  if (changed) openEditor(code, `${lesson.entry}.dart`);
-  execute();
+  if (changed) openEditor(exampleCode(), lesson.entry + '.dart');
   quiz();
   nextLabel();
   panel(section === 'contoh' ? 'terminal' : section === 'kuis' ? 'quiz' : 'reading');

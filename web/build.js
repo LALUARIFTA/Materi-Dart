@@ -1,4 +1,3 @@
-import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {marked} from 'marked';
 import {groups, lessons} from './lessons.js';
@@ -28,8 +27,6 @@ if (lessons.some(l => !l.reading) || sections.length !== lessons.length) {
 }
 
 // Satu berkas mandiri agar siswa dapat belajar lewat file lokal tanpa server.
-mkdirSync('.dart_tool', {recursive: true});
-execFileSync('dart', ['compile', 'js', '-O2', '--no-source-maps', 'web/main.dart', '-o', '.dart_tool/demo.js'], {stdio: 'inherit'});
 const fonts = ['plus-jakarta-sans', 'jetbrains-mono'].map((name, i) => {
   const dir = `node_modules/@fontsource-variable/${name}`;
   const data = readFileSync(`${dir}/files/${name}-latin-wght-normal.woff2`, 'base64');
@@ -38,7 +35,6 @@ const fonts = ['plus-jakarta-sans', 'jetbrains-mono'].map((name, i) => {
 const bundle = {
   styles: fonts + text('web/style.css'),
   data: JSON.stringify({groups, lessons}).replaceAll('<', '\\u003c'),
-  dart: text('.dart_tool/demo.js').replaceAll('</script', '<\\/script'),
   app: text('web/app.js'),
 };
 mkdirSync('docs', {recursive: true});
