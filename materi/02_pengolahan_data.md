@@ -6,6 +6,20 @@
 
 ## 07 · Perulangan dan akumulator
 
+Gunakan `for` ketika rentang sudah diketahui, `for-in` saat memproses setiap elemen, dan `while` ketika keputusan mengulang bergantung pada kondisi. `break` menghentikan perulangan terdekat. `continue` melewati sisa putaran saat ini. Dalam `while`, pastikan ada langkah yang mendekatkan keadaan ke kondisi berhenti, bahkan jika `continue` dijalankan.
+
+```dart
+void main() {
+  for (var nomor = 1; nomor <= 6; nomor++) {
+    if (nomor == 5) break;
+    if (nomor % 2 == 0) continue;
+    print(nomor);
+  }
+}
+```
+
+Keluaran hanya `1` dan `3`. Angka genap dilewati, sedangkan 5 menghentikan perulangan **sebelum** dicetak. Coba tukar urutan `print` dan pemeriksaan `break`, lalu jelaskan perubahan hasilnya.
+
 [Buka simulasi tabungan](../contoh/07_perulangan.dart). Pada `for`, inisialisasi `hari = 1` terjadi satu kali. Syarat `hari <= 3` diperiksa sebelum setiap putaran. `hari++` berjalan setelah badan perulangan.
 
 | Hari | Saldo awal | Setoran | Saldo setelah `total += setoran` |
@@ -19,6 +33,10 @@
 **Coba:** ubah target menjadi 6000. Perulangan `while` berjalan nol kali. Jika pekerjaan wajib dilakukan sekali sebelum kondisi diperiksa, gunakan `do { ... } while (kondisi);`.
 
 ## 08 · List: urutan dan indeks
+
+**Referensi atau salinan?** Penugasan `final cadangan = nama;` tidak menggandakan isi daftar. Kedua variabel menunjuk daftar yang sama, sehingga `cadangan.clear()` turut mengosongkan `nama`. Gunakan `final cadangan = [...nama];` untuk menyalin elemen ke daftar baru. Salinan ini dangkal: jika suatu elemen merupakan objek yang bisa berubah, kedua daftar masih menunjuk objek tersebut.
+
+Sebelum mengambil `nama.first`, pastikan `nama.isNotEmpty`. Untuk `nama[i]`, periksa kedua batas: `i >= 0 && i < nama.length`. Indeks `-1` tidak berarti elemen terakhir di Dart.
 
 [Buka daftar peserta](../contoh/08_list.dart). `List<String>` menyimpan teks sesuai urutan dan boleh memuat duplikat. `final` mencegah variabel menunjuk ke daftar lain, tetapi isi daftar ini masih dapat diubah.
 
@@ -44,6 +62,24 @@ Saat kunci belum tercatat, `jumlah[nama]` menghasilkan `null`. Ekspresi `(jumlah
 **Coba:** tambahkan `'Teh'` dan `'teh'` ke keranjang. Hasilnya lima barang, tiga jenis. Untuk memperlakukan keduanya sebagai satu jenis, samakan penulisan dengan `trim().toLowerCase()` sebelum menyimpan atau menghitung.
 
 ## 10 · Fungsi dan parameter
+
+### Dari langkah berulang menjadi fungsi
+
+Parameter adalah nama lokal di deklarasi fungsi; argumen adalah nilai pada saat fungsi dipanggil. `return` mengirim hasil ke pemanggil dan keluar dari fungsi. `print` hanya menampilkan nilai. Gunakan `return` jika hasil masih diperlukan untuk menghitung pajak.
+
+```dart
+int tambah(int awal, [int langkah = 1]) {
+  final hasil = awal + langkah;
+  return hasil;
+}
+
+void main() {
+  print(tambah(4));
+  print(tambah(4, 3));
+}
+```
+
+Keluaran 5 dan 7. Tanda `[]` membuat parameter **posisi** kedua opsional. Variabel `hasil` hanya dikenal di dalam blok `tambah`; `main` tidak bisa membacanya langsung. Batas tempat nama bisa dipakai disebut *scope*. Bandingkan dengan parameter **bernama** di program berikut.
 
 [Buka kalkulasi subtotal](../contoh/10_fungsi.dart). `hitungSubtotal` menerima harga dan jumlah, mengembalikan `int`, dan tidak membaca terminal. Pemanggil bebas memakai hasil itu untuk mencetak struk atau menghitung total.
 

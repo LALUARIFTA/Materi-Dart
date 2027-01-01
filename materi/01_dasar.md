@@ -6,6 +6,27 @@
 
 ## 01 · Variabel dan tipe data
 
+### Program pertama
+
+Dart adalah bahasa pemrograman. Flutter adalah salah satu kerangka kerja yang memakai Dart untuk membuat aplikasi. Di sini kita mulai dari program teks supaya alur perhitungannya mudah diamati.
+
+Belum pernah menulis kode? Di editor di bawah, ganti seluruh contoh dengan tiga baris berikut. Tekan **Run**, lalu cari `Halo, Rani!` di hasilnya. Tekan **Kode awal** untuk mengembalikan program belanja.
+
+```dart
+void main() {
+  print('Halo, Rani!'); // Ganti nama ini
+}
+```
+
+- `main()` adalah titik mulai. Kurung kurawal `{ }` mengapit isi fungsi. Tanda `;` mengakhiri perintah `print`.
+- Tanda kutip membedakan teks `'Rani'` dari nama variabel `Rani`. Dart membedakan huruf besar dan kecil: `Print` bukan `print`.
+- `//` menandai komentar sampai akhir baris. Untuk beberapa baris, apit catatan dengan `/*` dan `*/`.
+- Hapus `;` dan jalankan lagi. Di **Problems**, baca pesan paling awal dan periksa baris itu serta baris sebelumnya. Pasang kembali `;` sebelum melanjutkan.
+
+### Membaca algoritma
+
+Algoritma adalah urutan langkah untuk mencapai hasil. Untuk program belanja, pisahkan **masukan** (harga dan jumlah awal), **proses** (tambah satu barang, kalikan, bandingkan dengan ambang bonus), dan **keluaran** (jumlah, subtotal, status bonus). Di editor, `belanja(5000, 2)` mengirim kedua angka ke fungsi `belanja`. Ubah angka kedua menjadi `1`, bukan angka di baris `print`, untuk mencoba masukan lain.
+
 [Buka program penghitung belanja](../contoh/01_variabel.dart). Sebelum menjalankannya, tebak berapa barang yang dibayar. Perhatikan posisi `jumlah++` terhadap perhitungan subtotal.
 
 Dart mulai menjalankan program dari `main()`. `void` berarti pemanggil tidak menerima nilai hasil. `print()` menampilkan nilai dan mengakhiri baris. Di dalam string, gunakan `$produk` untuk satu variabel dan `${harga * jumlah}` untuk ekspresi.
@@ -23,6 +44,8 @@ Dart mulai menjalankan program dari `main()`. `void` berarti pemanggil tidak men
 
 ## 02 · Terminal dan null safety
 
+Di editor web, jalankan `sapa("Rani")`, lalu coba `sapa("   ")`. Teks di dalam kurung adalah **argumen**, yaitu nilai yang kita kirim. Di tab **Kode terminal**, program membaca nilai itu dari papan ketik. Jika memakai **Muat versi terminal ke editor**, ubah daftar `masukan` di baris atas: `[""]` berarti satu baris kosong, sedangkan `[]` berarti tidak ada baris sama sekali.
+
 [Buka program sapaan](../contoh/02_input.dart). `stdout.write()` membiarkan kursor pada baris pertanyaan. `stdin.readLineSync()` menunggu satu baris dan menghasilkan `String?`: teks **atau** `null` jika tidak ada baris lagi.
 
 | Masukan | Setelah `trim()` | Hasil |
@@ -36,6 +59,8 @@ Setelah `if (baris == null) return;`, Dart tahu bahwa `baris` adalah `String`. O
 **Coba:** ubah sapaan pengganti menjadi `Pelanggan`. Uji dengan Enter saja dan dengan nama sendiri. Hanya hasil pertama yang berubah.
 
 ## 03 · Aritmatika dan konversi
+
+**Urutan operasi:** `2 + 3 * 4` menghasilkan 14 karena perkalian didahulukan. `(2 + 3) * 4` menghasilkan 20. Untuk mengujinya, sisipkan `print((2 + 3) * 4);` di dalam `main()`. `jumlah += 2` adalah bentuk ringkas dari `jumlah = jumlah + 2`. Gunakan `++` atau `--` sebagai perintah tersendiri saat menambah atau mengurangi satu.
 
 [Buka kalkulator](../contoh/03_aritmatika.dart). Masukkan `7`, lalu `2` pada baris berikutnya. Jika tetap berupa teks, `'7' + '2'` menjadi `'72'`. `double.tryParse()` mengubah teks menjadi angka atau menghasilkan `null` bila konversi gagal. `?? ''` menyediakan teks kosong jika input berakhir. Pemeriksaan `isFinite` juga menolak `NaN` dan `Infinity`.
 
@@ -65,6 +90,8 @@ Program memakai `double`, sehingga hasil bulat juga dapat tampil dengan `.0`. Un
 **Coba:** tulis syarat promo untuk pembeli bukan anggota yang memenuhi batas belanja. Jawabannya `!a && b`; hanya pasangan `false, true` yang lolos.
 
 ## 05 · Percabangan berdasarkan rentang
+
+Ada tiga jenis kegagalan yang perlu dibedakan: **sintaks atau tipe** membuat program gagal dikompilasi, **kesalahan saat berjalan** menghentikan program yang sudah mulai, dan **kesalahan logika** menghasilkan jawaban yang salah tanpa pesan apa pun. Misalnya, menulis `nilai > 90` alih-alih `nilai >= 90` tetap sah secara sintaks. Kasus uji 90 yang mengungkap kesalahannya.
 
 [Buka program grade](../contoh/05_grade.dart). Jalankan `dart run contoh/05_grade.dart`, masukkan `85`. Kondisi `>= 90` salah, `>= 80` benar, sehingga hasilnya `Grade: A`. Cabang berikutnya tidak dijalankan meskipun `85 >= 70` juga benar.
 

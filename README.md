@@ -1,6 +1,6 @@
 # Materi Dart — Algoritma dan Pemrograman
 
-Materi ALPRO UKM PC, dikembangkan dari latihan kelas A 2022 dan UTS kelas A–B. Mulai dari menghitung harga satu barang sampai membuat struk belanja, lalu lanjutkan ke katalog, JSON, dan stok asinkron. Setiap contoh adalah program Dart mandiri dengan `main()` sendiri.
+Kurikulum ALPRO UKM PC dari program pertama hingga kasir multi-produk. Ada **46 materi dalam 9 modul**. Setiap topik menyediakan program Dart mandiri dengan `main()`, latihan, serta kuis dengan pembahasan. Jalur ini dikembangkan dari latihan kelas A 2022 dan UTS kelas A–B.
 
 ## Belajar di browser
 
@@ -12,7 +12,7 @@ Materi ALPRO UKM PC, dikembangkan dari latihan kelas A 2022 dan UTS kelas A–B.
 
 Materi dan kuis bisa digunakan tanpa internet. Editor memerlukan koneksi untuk memuat DartPad. Perubahan di editor tidak mengubah contoh asli; salin pekerjaan sebelum berpindah materi, mengganti contoh, atau memuat ulang halaman.
 
-Di tab **Kode terminal**, pilih **Muat versi terminal ke editor**. Karena browser tidak menyediakan `dart:io`, contoh yang membaca terminal menggunakan daftar `masukan` di awal kode editor. Ubah isinya untuk menguji masukan lain. Kode yang ditampilkan di tab tetap versi asli untuk Dart SDK.
+Tab **Kode terminal** berisi program lengkap. Jika versi web berbeda, pilih **Muat versi terminal ke editor** untuk membandingkannya. Karena browser tidak menyediakan `dart:io`, contoh yang membaca terminal menggunakan daftar `masukan` di awal kode editor. Ubah isinya untuk menguji masukan lain. Praktik khusus SDK seperti isolate dan berkas lokal ditandai di dalam materi.
 
 ## Praktik lewat terminal
 
@@ -36,14 +36,26 @@ Tidak perlu Flutter atau paket tambahan. Tanpa instalasi, salin **satu** contoh 
 
 ## Jalur belajar
 
-Baca modul dari kiri ke kanan: buka penjelasan, prediksi keluaran, jalankan contoh, lalu ubah satu hal sesuai latihan. Setiap modul menyertakan hasil pembanding.
+Pilih titik awal sesuai kemampuan. Baca penjelasan, prediksi keluaran, jalankan contoh, lalu ubah satu hal sesuai latihan. Sebelum naik tingkat, coba selesaikan target tanpa menyalin solusi.
+
+| Tingkat | Mulai | Target sebelum lanjut |
+| --- | --- | --- |
+| Pemula | [01–13](https://laluarifta.github.io/Materi-Dart/#1) | Membuat struk satu produk dan menguji pembayaran kurang, pas, serta berlebih. |
+| Menengah | [14–23](https://laluarifta.github.io/Materi-Dart/#14) | Memodelkan katalog, memeriksa JSON, dan mengolah koleksi dengan fungsi bertipe. |
+| Lanjutan | [24–36](https://laluarifta.github.io/Materi-Dart/#24) | Menyusun kontrak objek, menangani operasi asinkron, serta memilih stream atau isolate. |
+| Mahir | [37–46](https://laluarifta.github.io/Materi-Dart/#37) | Menilai biaya algoritma, menguji paket, mengolah respons API, dan menjaga konsistensi stok. |
 
 | Modul | Contoh yang dapat dijalankan | Target |
 | --- | --- | --- |
 | [1. Dari masukan ke keputusan](materi/01_dasar.md) | [01 Variabel](contoh/01_variabel.dart) · [02 Input dan null safety](contoh/02_input.dart) · [03 Aritmatika](contoh/03_aritmatika.dart) · [04 Logika](contoh/04_logika.dart) · [05 Grade](contoh/05_grade.dart) · [06 Switch](contoh/06_switch.dart) | Memilih tipe data, menolak input keliru, dan menentukan cabang. |
 | [2. Mengolah banyak data](materi/02_pengolahan_data.md) | [07 Perulangan](contoh/07_perulangan.dart) · [08 List](contoh/08_list.dart) · [09 Set dan Map](contoh/09_set_map.dart) · [10 Fungsi](contoh/10_fungsi.dart) · [11 Late](contoh/11_late.dart) | Menghitung frekuensi, menjumlahkan subtotal, dan menelusuri urutan eksekusi. |
 | [3. Praktikum UKM PC](materi/03_praktikum.md) | [12 Pertemuan kedua](contoh/12_daftar_barang.dart) · [13 UTS kasir](contoh/13_uts_kasir.dart) | Membuat daftar barang dan menguji struk, termasuk saat uang kurang. |
-| [4. Dart lanjutan](materi/04_lanjutan.md) | [14 Kelas](contoh/14_kelas.dart) · [15 Record](contoh/15_record.dart) · [16 JSON dan exception](contoh/16_json.dart) · [17 Asinkron](contoh/17_asinkron.dart) | Memodelkan produk, memeriksa data, dan menunggu hasil pengecekan stok. |
+| [4. Model dan data](materi/04_lanjutan.md) | [14 Kelas](contoh/14_kelas.dart) · [15 Record](contoh/15_record.dart) · [16 JSON dan exception](contoh/16_json.dart) · [17 Asinkron](contoh/17_asinkron.dart) | Memodelkan produk, memeriksa data, dan menunggu hasil pengecekan stok. |
+| [5. Fungsi dan koleksi](materi/05_fungsi_koleksi.md) | 18–23: teks, closure, iterable, spread, generics, extension | Membuat fungsi yang dapat dipakai ulang dan memilih kapan data dihitung. |
+| [6. Desain objek](materi/06_objek.md) | 24–30: konstruktor, enkapsulasi, pewarisan, interface, mixin, enum, sealed class | Melindungi aturan objek dan menangani seluruh variasi hasil. |
+| [7. Pemrograman asinkron](materi/07_asinkron.md) | 31–36: exception, Future, timeout, generator, Stream, isolate | Mengelola operasi bersamaan, kegagalan, dan penghentian aliran data. |
+| [8. Algoritma dan rekayasa](materi/08_rekayasa.md) | 37–42: [indeks](contoh/37_indeks.dart), [pencarian biner](contoh/38_pencarian_biner.dart), [graf](contoh/39_penelusuran.dart), [paket](contoh/40_modul.dart), [uji](contoh/41_pengujian.dart), [pengukuran](contoh/42_profil.dart) | Membuktikan kebenaran dan membandingkan biaya solusi. |
+| [9. Integrasi dan proyek](materi/09_proyek.md) | 43–46: [penyimpanan](contoh/43_penyimpanan.dart), [HTTP](contoh/44_respons_api.dart), [urutan respons](contoh/45_pencarian_async.dart), [kasir](contoh/46_kasir.dart) | Menangani data luar, respons terlambat, dan transaksi gagal tanpa merusak stok. |
 
 ## Cara memeriksa latihan
 
@@ -55,12 +67,13 @@ Rujukan resmi: [Bahasa Dart](https://dart.dev/language) · [Pustaka inti](https:
 
 ## Memperbarui website
 
-Gunakan Node.js 22.12+ dan Dart SDK 3.7+. Edit modul di `materi/`, contoh di `contoh/`, atau demo dan kuis di `web/`. Pertahankan nomor topik yang sama. Jalankan dari direktori utama:
+Gunakan Node.js 22.12+ dan Dart SDK stabil terbaru. Edit modul di `materi/`, contoh di `contoh/`, serta pengantar dan kuis di `web/lessons.js`. Nomor topik menentukan tautan dan progres; pertahankan urutannya. Untuk contoh baru yang berjalan langsung di DartPad, gunakan `[]` sebagai daftar argumen agar editor memakai sumber dari `contoh/`. Jalankan dari direktori utama:
 
 ```sh
 npm ci
 dart analyze contoh web test
 dart run test/demo_test.dart
+dart run test/kasir_test.dart
 npm run build
 ```
 

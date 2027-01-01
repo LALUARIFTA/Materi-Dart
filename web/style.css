@@ -39,7 +39,10 @@ progress {display:block; width:100%; height:6px; margin-top:13px; background:var
 progress::-webkit-progress-bar {background:var(--line)}
 progress::-webkit-progress-value {background:var(--blue); border-radius:10px}
 nav {padding:4px 12px 32px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent}
-summary {display:flex; align-items:center; padding:18px 12px 10px; list-style:none; font-weight:800; font-size:14px}
+nav h3 {color:var(--blue); margin:19px 12px 3px; font-size:13px; font-weight:750}
+nav h3:not(:first-child) {border-top:1px solid var(--line); padding-top:15px}
+summary {display:flex; align-items:center; padding:10px 12px; list-style:none; font-weight:750; font-size:14px}
+#edit-terminal[hidden] {display:none}
 summary::-webkit-details-marker {display:none}
 summary svg {margin-left:auto; width:16px; color:var(--secondary)}
 details[open] summary svg {transform:rotate(90deg)}
@@ -52,7 +55,8 @@ nav a .done {color:var(--green)}
 main {margin-left:var(--rail); padding:calc(var(--bar) + 30px) clamp(22px,4vw,78px) 55px}
 main>* {max-width:1120px; margin-inline:auto}
 .intro {display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:28px}
-.crumb {font-size:13px; color:var(--secondary); font-weight:650; gap:9px}
+.crumb {font-size:13px; color:var(--secondary); font-weight:650; gap:9px; flex-wrap:wrap}
+#number {white-space:nowrap}
 .crumb svg:first-child,#group {color:var(--blue)}
 .crumb svg:nth-of-type(2) {width:14px}
 h1 {font-size:clamp(32px,3.1vw,46px); letter-spacing:-.045em; line-height:1.2; margin:11px 0 10px; font-weight:800}

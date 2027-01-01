@@ -30,14 +30,17 @@ function navigation() {
   $('#progress').max = lessons.length;
   $('#progress').value = done.size;
   $('#progress').title = 'Jawab kuis dengan benar untuk menuntaskan materi';
-  $('#topics').innerHTML = groups.map((group, i) => {
+  const expanded = [...$('#topics').querySelectorAll('details')].map(item => item.open);
+  $('#topics').innerHTML = groups.map(([level, name], i) => {
     const rows = lessons.map(({title, group}, index) => {
       if (group !== i) return '';
       const n = index + 1;
       return `<a href="#${n}" ${n === number ? 'aria-current="page"' : ''}>
         <span class="${done.has(n) ? 'done' : ''}">${done.has(n) ? icon('check') : pad(n)}</span>${title}</a>`;
     }).join('');
-    return `<details open><summary>${group}${icon('chevron')}</summary>${rows}</details>`;
+    const heading = groups[i - 1]?.[0] !== level ? `<h3>${level}</h3>` : '';
+    const open = i === lesson.group || expanded[i];
+    return `${heading}<details ${open ? 'open' : ''}><summary>${name}${icon('chevron')}</summary>${rows}</details>`;
   }).join('');
   $('#topics [aria-current]').scrollIntoView({block: 'nearest'});
 }
@@ -86,6 +89,7 @@ function dartLiteral(value) {
   return typeof value === 'string' ? JSON.stringify(value).replaceAll('$', '\\$') : String(value);
 }
 function exampleCode() {
+  if (!lesson.source) return lesson.terminal;
   const args = lesson.args.map(dartLiteral).join(', ');
   const start = lesson.source.startsWith('Future') ? 'Future<void> main() async {\n  await ' : 'void main() {\n  ';
   const imports = lesson.entry === 'bacaProduk' ? "import 'dart:convert';\n\n" : '';
@@ -213,7 +217,7 @@ function render() {
   lesson = lessons[number - 1];
   document.title = `${lesson.title} · DartLab`;
   $('#number').textContent = `Materi ${pad(number)}`;
-  $('#group').textContent = groups[lesson.group];
+  $('#group').textContent = groups[lesson.group].join(' / ');
   $('h1').textContent = lesson.title;
   $('#intro').textContent = lesson.intro;
   $('#reading').innerHTML = lesson.reading;
@@ -223,7 +227,8 @@ function render() {
   highlight($('#fullcode'), lesson.terminal);
   $('#prev').disabled = number === 1;
   navigation();
-  if (changed) openEditor(exampleCode(), lesson.entry + '.dart');
+  $('#edit-terminal').hidden = !lesson.source;
+  if (changed) openEditor(exampleCode(), lesson.entry ? lesson.entry + '.dart' : lesson.file);
   quiz();
   nextLabel();
   panel(section === 'contoh' ? 'terminal' : section === 'kuis' ? 'quiz' : 'reading');

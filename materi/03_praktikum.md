@@ -6,6 +6,8 @@
 
 ## 12 · Pertemuan kedua (luring): daftar barang
 
+**Prasyarat:** `List`, `while`, `continue`, dan perbedaan antara teks kosong dengan `null`. Di editor, ubah dua argumen `daftar("Teh", "Roti")`. Untuk mencoba perilaku **meminta ulang** masukan kosong, buka tab **Kode terminal**, muat versi terminal ke editor, lalu ubah daftar `masukan` menjadi `["", " Teh ", "Roti"]`.
+
 Mulai dengan satu barang, `Sampo`. Minta dua nama lagi, lalu cetak daftar bernomor. Spasi di awal dan akhir harus dibuang. Baris kosong tidak boleh mengisi satu tempat. Jika masukan berakhir sebelum lengkap, hentikan program dengan pesan yang jelas.
 
 ```sh
@@ -26,6 +28,8 @@ Daftar belanja:
 **Uji mandiri:** masukkan baris kosong, `  Teh  `, lalu `Teh`. Hasil akhir tetap tiga baris: Sampo, Teh, Teh. Jangan mengganti `List` dengan `Set` jika setiap pembelian harus tercatat.
 
 ## 13 · UTS ALPRO kelas A–B: kasir satu produk
+
+Di editor web, `kasir(20000, 3, 5000)` langsung menerima tiga bilangan sah. Untuk menguji penolakan masukan mentah seperti `abc` atau `1.5`, gunakan **Kode terminal → Muat versi terminal ke editor** dan ubah `masukan` menjadi `["10000", "1.5", "5000"]`. Perhatikan bahwa versi ini menolak jumlah sebelum membaca harga.
 
 Buat struk pembelian sampo. Masukkan tiga bilangan bulat desimal tanpa awalan `Rp`, titik ribuan, atau koma. Tekan Enter setelah setiap nilai.
 
